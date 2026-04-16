@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>My Rentals - Strawffy Rentals PH</title>
+  <link rel="stylesheet" href="style_myrentals.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+<!-- ================= NAVBAR (EXACT COPY) ================= -->
+<header class="navbar">
+  <div class="logo">
+    <i class="fas fa-strawberry"></i> 🍓 Strawffy Rentals
+  </div>
+  <nav>
+    <a href="home.html#"><i class="fas fa-home"></i> Home</a>
+    <a href="browse.html#"><i class="fas fa-tshirt"></i> Browse</a>
+     <a href="myrentals.html#" class="active"><i class="fas fa-calendar-alt"></i> My Rentals</a>
+    <a href="contact.html#"><i class="fas fa-envelope"></i> Contact</a>
+    <button class="btn-outline sign-in-btn" id="signInNavBtn"><i class="fas fa-user"></i> Sign In</button>
+  </nav>
+  <div class="mobile-menu-icon" id="mobileMenuIcon">
+    <i class="fas fa-bars"></i>
+  </div>
+</header>
+
+<!-- Mobile drawer -->
+<div class="mobile-drawer" id="mobileDrawer">
+  <div class="drawer-header">
+    <span class="drawer-logo">🍓 Strawffy</span>
+    <button class="close-drawer" id="closeDrawerBtn">&times;</button>
+  </div>
+  <a href="home.html#" class="drawer-link"><i class="fas fa-home"></i> Home</a>
+  <a href="browse.html#" class="drawer-link"><i class="fas fa-tshirt"></i> Browse</a>
+  <a href="myrentals.html#" class="drawer-link active"><i class="fas fa-calendar-alt"></i> My Rentals</a>
+  <a href="contact.html#" class="drawer-link"><i class="fas fa-envelope"></i> Contact</a>
+  <button class="btn-outline drawer-signin">Sign In</button>
+</div>
+<div class="overlay" id="overlay"></div>
+
+<!-- ================= MY RENTALS HEADER ================= -->
+<section class="rentals-header">
+  <h1><i class="fas fa-calendar-alt"></i> My Rentals</h1>
+  <p>Manage your cosplay rentals, track status, and extend bookings</p>
+</section>
+
+<!-- ================= STATS CARDS ================= -->
+<div class="stats-container">
+  <div class="stat-card">
+    <i class="fas fa-hourglass-half"></i>
+    <div class="stat-info">
+      <h3 id="activeCount">0</h3>
+      <p>Active Rentals</p>
+    </div>
+  </div>
+  <div class="stat-card">
+    <i class="fas fa-check-circle"></i>
+    <div class="stat-info">
+      <h3 id="completedCount">0</h3>
+      <p>Completed</p>
+    </div>
+  </div>
+  <div class="stat-card">
+    <i class="fas fa-clock"></i>
+    <div class="stat-info">
+      <h3 id="pendingCount">0</h3>
+      <p>Pending</p>
+    </div>
+  </div>
+  <div class="stat-card">
+    <i class="fas fa-undo-alt"></i>
+    <div class="stat-info">
+      <h3 id="cancelledCount">0</h3>
+      <p>Cancelled</p>
+    </div>
+  </div>
+</div>
+
+<!-- ================= TABS ================= -->
+<div class="tabs">
+  <button class="tab-btn active" data-tab="active">📅 Active Rentals</button>
+  <button class="tab-btn" data-tab="pending">⏳ Pending</button>
+  <button class="tab-btn" data-tab="completed">✅ Completed</button>
+  <button class="tab-btn" data-tab="cancelled">❌ Cancelled</button>
+</div>
+
+<!-- ================= RENTALS LIST ================= -->
+<section class="rentals-section">
+  <div id="activeTab" class="tab-content active">
+    <div class="rentals-grid" id="activeRentals"></div>
+  </div>
+  <div id="pendingTab" class="tab-content">
+    <div class="rentals-grid" id="pendingRentals"></div>
+  </div>
+  <div id="completedTab" class="tab-content">
+    <div class="rentals-grid" id="completedRentals"></div>
+  </div>
+  <div id="cancelledTab" class="tab-content">
+    <div class="rentals-grid" id="cancelledRentals"></div>
+  </div>
+</section>
+
+<!-- ================= EXTEND MODAL ================= -->
+<div id="extendModal" class="modal">
+  <div class="modal-content">
+    <span class="close-extend">&times;</span>
+    <div class="modal-icon"><i class="fas fa-calendar-plus"></i></div>
+    <h3>Extend Rental Period</h3>
+    <p id="extendCostumeName">Costume Name</p>
+    <label>Current Return Date:</label>
+    <p id="currentEndDate" class="current-date-badge"></p>
+    <label>New Return Date:</label>
+    <input type="date" id="newEndDate" min="">
+    <p class="extension-fee" id="extensionFee">Additional fee: ₱0</p>
+    <div class="modal-buttons">
+      <button class="btn-primary" id="confirmExtendBtn">Confirm Extension</button>
+      <button class="btn-outline" id="cancelExtendBtn">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= SIGN IN MODAL ================= -->
+<div id="authModal" class="modal">
+  <div class="modal-content">
+    <span class="close-btn">&times;</span>
+    <div class="modal-icon"><i class="fas fa-strawberry"></i></div>
+    <h2>Welcome to Strawffy Rentals 🍓</h2>
+    <p>Sign in to view your rentals</p>
+    <form id="authForm">
+      <h3 id="formTitle">Sign In</h3>
+      <label>Email</label>
+      <input type="email" id="authEmail" placeholder="you@example.com" required>
+      <label>Password</label>
+      <input type="password" id="authPassword" placeholder="••••••••" required>
+      <button type="submit" class="btn-primary" id="submitBtn">Sign In</button>
+      <p class="switch">
+        <span id="switchText">Don't have an account?</span>
+        <a href="#" id="toggleAuth">Sign up here</a>
+      </p>
+    </form>
+  </div>
+</div>
+
+<script>
+  // Sample rental data (in real app, this would come from a database)
+  let rentals = [
+    {
+      id: 1,
+      costumeName: "Riyo Reaper",
+      costumeImg: "images/Riyo_Reaper.jpg",
+      startDate: "2026-04-15",
+      endDate: "2026-04-17",
+      price: 850,
+      status: "active",
+      daysLeft: 5,
+      paymentStatus: "paid"
+    },
+    {
+      id: 2,
+      costumeName: "Frieren",
+      costumeImg: "images/Frieren.jpg",
+      startDate: "2026-04-20",
+      endDate: "2026-04-22",
+      price: 920,
+      status: "pending",
+      daysLeft: 8,
+      paymentStatus: "pending"
+    },
+    {
+      id: 3,
+      costumeName: "Yor Briar",
+      costumeImg: "images/Yor.jpg",
+      startDate: "2026-04-05",
+      endDate: "2026-04-07",
+      price: 990,
+      status: "completed",
+      daysLeft: 0,
+      paymentStatus: "paid"
+    },
+    {
+      id: 4,
+      costumeName: "Maomao",
+      costumeImg: "images/Maomao.jpg",
+      startDate: "2026-04-01",
+      endDate: "2026-04-03",
+      price: 750,
+      status: "cancelled",
+      daysLeft: 0,
+      paymentStatus: "refunded"
+    },
+    {
+      id: 5,
+      costumeName: "Nezuko Kamado",
+      costumeImg: "images/Nezuko.jpg",
+      startDate: "2026-04-25",
+      endDate: "2026-04-27",
+      price: 890,
+      status: "active",
+      daysLeft: 13,
+      paymentStatus: "paid"
+    },
+    {
+      id: 6,
+      costumeName: "Zhongli",
+      costumeImg: "images/Zhongli.jpg",
+      startDate: "2026-04-10",
+      endDate: "2026-04-12",
+      price: 1250,
+      status: "completed",
+      daysLeft: 0,
+      paymentStatus: "paid"
+    }
+  ];
+
+  let currentExtendRental = null;
+
+  // DOM Elements
+  const activeContainer = document.getElementById('activeRentals');
+  const pendingContainer = document.getElementById('pendingRentals');
+  const completedContainer = document.getElementById('completedRentals');
+  const cancelledContainer = document.getElementById('cancelledRentals');
+
+  // Update stats
+  function updateStats() {
+    const active = rentals.filter(r => r.status === 'active').length;
+    const completed = rentals.filter(r => r.status === 'completed').length;
+    const pending = rentals.filter(r => r.status === 'pending').length;
+    const cancelled = rentals.filter(r => r.status === 'cancelled').length;
+    
+    document.getElementById('activeCount').textContent = active;
+    document.getElementById('completedCount').textContent = completed;
+    document.getElementById('pendingCount').textContent = pending;
+    document.getElementById('cancelledCount').textContent = cancelled;
+  }
+
+  // Render rental cards
+  function renderRentals() {
+    // Clear containers
+    activeContainer.innerHTML = '';
+    pendingContainer.innerHTML = '';
+    completedContainer.innerHTML = '';
+    cancelledContainer.innerHTML = '';
+
+    rentals.forEach(rental => {
+      const card = createRentalCard(rental);
+      
+      if (rental.status === 'active') {
+        activeContainer.appendChild(card);
+      } else if (rental.status === 'pending') {
+        pendingContainer.appendChild(card);
+      } else if (rental.status === 'completed') {
+        completedContainer.appendChild(card);
+      } else if (rental.status === 'cancelled') {
+        cancelledContainer.appendChild(card);
+      }
+    });
+
+    // Show empty messages
+    if (activeContainer.children.length === 0) {
+      activeContainer.innerHTML = '<div class="empty-state"><i class="fas fa-calendar-day"></i><p>No active rentals</p><small>Browse costumes to start renting!</small></div>';
+    }
+    if (pendingContainer.children.length === 0) {
+      pendingContainer.innerHTML = '<div class="empty-state"><i class="fas fa-hourglass-start"></i><p>No pending bookings</p></div>';
+    }
+    if (completedContainer.children.length === 0) {
+      completedContainer.innerHTML = '<div class="empty-state"><i class="fas fa-history"></i><p>No completed rentals yet</p></div>';
+    }
+    if (cancelledContainer.children.length === 0) {
+      cancelledContainer.innerHTML = '<div class="empty-state"><i class="fas fa-ban"></i><p>No cancelled rentals</p></div>';
+    }
+
+    updateStats();
+  }
+
+  function createRentalCard(rental) {
+    const card = document.createElement('div');
+    card.className = 'rental-card';
+    
+    // Calculate days remaining or status badge
+    let statusBadge = '';
+    let statusClass = '';
+    let actionButtons = '';
+    
+    if (rental.status === 'active') {
+      statusClass = 'status-active';
+      statusBadge = `<span class="status-badge ${statusClass}"><i class="fas fa-play-circle"></i> Active</span>`;
+      actionButtons = `
+        <button class="action-btn extend-btn" data-id="${rental.id}"><i class="fas fa-calendar-plus"></i> Extend</button>
+        <button class="action-btn cancel-btn" data-id="${rental.id}"><i class="fas fa-times-circle"></i> Cancel</button>
+      `;
+    } else if (rental.status === 'pending') {
+      statusClass = 'status-pending';
+      statusBadge = `<span class="status-badge ${statusClass}"><i class="fas fa-clock"></i> Pending</span>`;
+      actionButtons = `
+        <button class="action-btn cancel-btn" data-id="${rental.id}"><i class="fas fa-times-circle"></i> Cancel Booking</button>
+      `;
+    } else if (rental.status === 'completed') {
+      statusClass = 'status-completed';
+      statusBadge = `<span class="status-badge ${statusClass}"><i class="fas fa-check-circle"></i> Completed</span>`;
+      actionButtons = `
+        <button class="action-btn rent-again-btn" data-name="${rental.costumeName}"><i class="fas fa-redo-alt"></i> Rent Again</button>
+        <button class="action-btn review-btn"><i class="fas fa-star"></i> Leave Review</button>
+      `;
+    } else if (rental.status === 'cancelled') {
+      statusClass = 'status-cancelled';
+      statusBadge = `<span class="status-badge ${statusClass}"><i class="fas fa-ban"></i> Cancelled</span>`;
+      actionButtons = `
+        <button class="action-btn rent-again-btn" data-name="${rental.costumeName}"><i class="fas fa-redo-alt"></i> Rent Again</button>
+      `;
+    }
+    
+    card.innerHTML = `
+      <img src="${rental.costumeImg}" alt="${rental.costumeName}" onerror="this.src='https://placehold.co/300x300/FFB7C5/FFFFFF?text=${rental.costumeName}'">
+      <div class="rental-info">
+        <h3>${rental.costumeName}</h3>
+        <div class="rental-dates">
+          <span><i class="fas fa-calendar-check"></i> ${formatDate(rental.startDate)}</span>
+          <span><i class="fas fa-calendar-times"></i> ${formatDate(rental.endDate)}</span>
+        </div>
+        <div class="rental-price">
+          <span>₱${rental.price}/day</span>
+          <span class="total-price">Total: ₱${rental.price * getDaysDiff(rental.startDate, rental.endDate)}</span>
+        </div>
+        <div class="payment-status ${rental.paymentStatus === 'paid' ? 'paid' : 'unpaid'}">
+          <i class="fas ${rental.paymentStatus === 'paid' ? 'fa-check-circle' : 'fa-hourglass-half'}"></i>
+          ${rental.paymentStatus === 'paid' ? 'Payment Confirmed' : 'Awaiting Payment'}
+        </div>
+      </div>
+      <div class="rental-actions">
+        ${statusBadge}
+        <div class="action-buttons">
+          ${actionButtons}
+        </div>
+      </div>
+    `;
+    
+    // Add event listeners
+    const extendBtn = card.querySelector('.extend-btn');
+    const cancelBtn = card.querySelector('.cancel-btn');
+    const rentAgainBtn = card.querySelector('.rent-again-btn');
+    
+    if (extendBtn) {
+      extendBtn.addEventListener('click', () => openExtendModal(rental));
+    }
+    if (cancelBtn) {
+      cancelBtn.addEventListener('click', () => cancelRental(rental.id));
+    }
+    if (rentAgainBtn) {
+      rentAgainBtn.addEventListener('click', () => {
+        alert(`✨ Redirecting to browse page to rent ${rental.costumeName} again!`);
+        window.location.href = 'browse.html#';
+      });
+    }
+    
+    return card;
+  }
+
+  function formatDate(dateStr) {
+    const date = new Date(dateStr);
+    return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  }
+
+  function getDaysDiff(start, end) {
+    const startDate = new Date(start);
+    const endDate = new Date(end);
+    const diffTime = Math.abs(endDate - startDate);
+    return Math.ceil(diffTime / (1000 * 60 * 60 * 24)) + 1;
+  }
+
+  function cancelRental(id) {
+    if (confirm('Are you sure you want to cancel this rental? Refunds will be processed according to our policy.')) {
+      const rental = rentals.find(r => r.id === id);
+      if (rental) {
+        rental.status = 'cancelled';
+        rental.paymentStatus = 'refunded';
+        renderRentals();
+        alert(`❌ ${rental.costumeName} has been cancelled. Refund initiated.`);
+      }
+    }
+  }
+
+  // Extend modal functions
+  const extendModal = document.getElementById('extendModal');
+  const extendCostumeName = document.getElementById('extendCostumeName');
+  const currentEndDateSpan = document.getElementById('currentEndDate');
+  const newEndDateInput = document.getElementById('newEndDate');
+  const extensionFeeSpan = document.getElementById('extensionFee');
+
+  function openExtendModal(rental) {
+    currentExtendRental = rental;
+    extendCostumeName.textContent = rental.costumeName;
+    currentEndDateSpan.textContent = formatDate(rental.endDate);
+    
+    // Set min date to tomorrow
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    newEndDateInput.min = tomorrow.toISOString().split('T')[0];
+    newEndDateInput.value = '';
+    extensionFeeSpan.textContent = 'Additional fee: ₱0';
+    
+    newEndDateInput.onchange = () => {
+      if (newEndDateInput.value) {
+        const oldEnd = new Date(rental.endDate);
+        const newEnd = new Date(newEndDateInput.value);
+        const extraDays = Math.ceil((newEnd - oldEnd) / (1000 * 60 * 60 * 24));
+        if (extraDays > 0) {
+          const extraFee = extraDays * rental.price;
+          extensionFeeSpan.innerHTML = `Additional fee: ₱${extraFee} (${extraDays} extra day${extraDays > 1 ? 's' : ''})`;
+        } else {
+          extensionFeeSpan.innerHTML = 'Please select a date after current end date';
+        }
+      }
+    };
+    
+    extendModal.style.display = 'flex';
+  }
+
+  function closeExtendModal() {
+    extendModal.style.display = 'none';
+    currentExtendRental = null;
+  }
+
+  document.getElementById('confirmExtendBtn')?.addEventListener('click', () => {
+    if (currentExtendRental && newEndDateInput.value) {
+      const oldEnd = new Date(currentExtendRental.endDate);
+      const newEnd = new Date(newEndDateInput.value);
+      const extraDays = Math.ceil((newEnd - oldEnd) / (1000 * 60 * 60 * 24));
+      
+      if (extraDays > 0) {
+        const extraFee = extraDays * currentExtendRental.price;
+        if (confirm(`Extend by ${extraDays} day(s) for ₱${extraFee}?`)) {
+          currentExtendRental.endDate = newEndDateInput.value;
+          renderRentals();
+          alert(`✅ Rental extended! New return date: ${formatDate(newEndDateInput.value)}`);
+          closeExtendModal();
+        }
+      } else {
+        alert('Please select a valid future date');
+      }
+    }
+  });
+
+  document.getElementById('cancelExtendBtn')?.addEventListener('click', closeExtendModal);
+  document.querySelector('.close-extend')?.addEventListener('click', closeExtendModal);
+  extendModal?.addEventListener('click', (e) => { if (e.target === extendModal) closeExtendModal(); });
+
+  // Tab switching
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const tabContents = document.querySelectorAll('.tab-content');
+  
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const tabId = btn.getAttribute('data-tab');
+      
+      tabBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      
+      tabContents.forEach(content => content.classList.remove('active'));
+      document.getElementById(`${tabId}Tab`).classList.add('active');
+    });
+  });
+
+  // Modal handling (same as home page)
+  const authModal = document.getElementById('authModal');
+  const signInBtns = document.querySelectorAll('.sign-in-btn, .drawer-signin');
+  const closeAuthBtn = document.querySelector('.close-btn');
+  
+  function openAuthModal() { authModal.style.display = 'flex'; document.body.style.overflow = 'hidden'; }
+  function closeAuthModal() { authModal.style.display = 'none'; document.body.style.overflow = ''; }
+  
+  signInBtns.forEach(btn => btn.addEventListener('click', (e) => { e.preventDefault(); openAuthModal(); }));
+  if (closeAuthBtn) closeAuthBtn.addEventListener('click', closeAuthModal);
+  authModal?.addEventListener('click', (e) => { if (e.target === authModal) closeAuthModal(); });
+
+  // Mobile drawer
+  const mobileIcon = document.getElementById('mobileMenuIcon');
+  const drawer = document.getElementById('mobileDrawer');
+  const overlay = document.getElementById('overlay');
+  const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+  const drawerSignin = document.querySelector('.drawer-signin');
+  
+  function openDrawer() { drawer.classList.add('open'); overlay.classList.add('active'); document.body.style.overflow = 'hidden'; }
+  function closeDrawer() { drawer.classList.remove('open'); overlay.classList.remove('active'); document.body.style.overflow = ''; }
+  
+  if (mobileIcon) mobileIcon.addEventListener('click', openDrawer);
+  if (closeDrawerBtn) closeDrawerBtn.addEventListener('click', closeDrawer);
+  if (overlay) overlay.addEventListener('click', closeDrawer);
+  if (drawerSignin) drawerSignin.addEventListener('click', () => { closeDrawer(); openAuthModal(); });
+
+  // Toggle signup/in
+  const toggleAuth = document.getElementById('toggleAuth');
+  const formTitle = document.getElementById('formTitle');
+  const submitBtnModal = document.getElementById('submitBtn');
+  const switchTextSpan = document.getElementById('switchText');
+  let isSignUp = false;
+  
+  if (toggleAuth) {
+    toggleAuth.addEventListener('click', (e) => {
+      e.preventDefault();
+      isSignUp = !isSignUp;
+      if (isSignUp) {
+        formTitle.textContent = "Sign Up";
+        submitBtnModal.textContent = "Create Account";
+        switchTextSpan.textContent = "Already have an account?";
+        toggleAuth.textContent = "Log in here";
+      } else {
+        formTitle.textContent = "Sign In";
+        submitBtnModal.textContent = "Sign In";
+        switchTextSpan.textContent = "Don't have an account?";
+        toggleAuth.textContent = "Sign up here";
+      }
+    });
+  }
+
+  const authForm = document.getElementById('authForm');
+  if (authForm) {
+    authForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('authEmail')?.value;
+      if (email) {
+        alert(`🍓 Welcome back! Loading your rentals...`);
+        closeAuthModal();
+      }
+    });
+  }
+
+  // Initial render
+  renderRentals();
+</script>
+</body>
+</html>

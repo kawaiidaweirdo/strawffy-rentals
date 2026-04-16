@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Admin Dashboard - Strawffy Rentals PH</title>
+  <link rel="stylesheet" href="style_admin.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+<!-- ================= ADMIN NAVBAR ================= -->
+<header class="admin-navbar">
+  <div class="logo">
+    <i class="fas fa-strawberry"></i> 🍓 Strawffy Admin
+  </div>
+  <nav>
+    <a href="#" class="active" data-section="messages"><i class="fas fa-envelope"></i> Messages</a>
+    <a href="#" data-section="rentals"><i class="fas fa-calendar-alt"></i> Rentals</a>
+    <a href="#" data-section="users"><i class="fas fa-users"></i> Users</a>
+    <a href="home.html#"><i class="fas fa-home"></i> Back to Site</a>
+  </nav>
+</header>
+
+<!-- ================= MAIN CONTENT ================= -->
+<div class="admin-container">
+  
+  <!-- MESSAGES SECTION -->
+  <div id="messagesSection" class="admin-section active">
+    <div class="section-header">
+      <h2><i class="fas fa-envelope"></i> Contact Form Messages</h2>
+      <div class="header-actions">
+        <button class="btn-refresh" id="refreshMessages"><i class="fas fa-sync-alt"></i> Refresh</button>
+        <button class="btn-export" id="exportMessages"><i class="fas fa-download"></i> Export CSV</button>
+        <button class="btn-clear" id="clearAllMessages"><i class="fas fa-trash-alt"></i> Clear All</button>
+      </div>
+    </div>
+    
+    <div class="stats-row">
+      <div class="stat-box">
+        <i class="fas fa-envelope"></i>
+        <span id="totalMessages">0</span>
+        <p>Total Messages</p>
+      </div>
+      <div class="stat-box">
+        <i class="fas fa-clock"></i>
+        <span id="unreadMessages">0</span>
+        <p>Unread</p>
+      </div>
+      <div class="stat-box">
+        <i class="fas fa-check-circle"></i>
+        <span id="readMessages">0</span>
+        <p>Read</p>
+      </div>
+    </div>
+    
+    <div class="filter-bar">
+      <input type="text" id="searchMessages" placeholder="🔍 Search by name, email, or message...">
+      <select id="filterSubject">
+        <option value="all">All Subjects</option>
+        <option value="rental">Rental Inquiry</option>
+        <option value="collab">Collaboration</option>
+        <option value="feedback">Feedback</option>
+        <option value="complaint">Report Issue</option>
+        <option value="other">Other</option>
+      </select>
+      <select id="filterStatus">
+        <option value="all">All Status</option>
+        <option value="unread">Unread</option>
+        <option value="read">Read</option>
+      </select>
+    </div>
+    
+    <div class="messages-table-container">
+      <table class="messages-table">
+        <thead>
+          <tr>
+            <th><input type="checkbox" id="selectAll"></th>
+            <th>Date</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Subject</th>
+            <th>Message</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="messagesList">
+          <tr>
+            <td colspan="8" class="empty-state">No messages yet. Submit a message from the contact page!</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  
+  <!-- RENTALS SECTION (Demo) -->
+  <div id="rentalsSection" class="admin-section">
+    <div class="section-header">
+      <h2><i class="fas fa-calendar-alt"></i> Rental Bookings</h2>
+      <div class="header-actions">
+        <button class="btn-refresh" id="refreshRentals"><i class="fas fa-sync-alt"></i> Refresh</button>
+        <button class="btn-export" id="exportRentals"><i class="fas fa-download"></i> Export CSV</button>
+      </div>
+    </div>
+    
+    <div class="stats-row">
+      <div class="stat-box">
+        <i class="fas fa-hourglass-half"></i>
+        <span id="totalRentals">0</span>
+        <p>Total Rentals</p>
+      </div>
+      <div class="stat-box">
+        <i class="fas fa-play-circle"></i>
+        <span id="activeRentals">0</span>
+        <p>Active</p>
+      </div>
+      <div class="stat-box">
+        <i class="fas fa-check-circle"></i>
+        <span id="completedRentals">0</span>
+        <p>Completed</p>
+      </div>
+    </div>
+    
+    <div class="messages-table-container">
+      <table class="messages-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Customer</th>
+            <th>Costume</th>
+            <th>Start Date</th>
+            <th>End Date</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="rentalsList">
+          <tr>
+            <td colspan="8" class="empty-state">No rental bookings yet.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  
+  <!-- USERS SECTION (Demo) -->
+  <div id="usersSection" class="admin-section">
+    <div class="section-header">
+      <h2><i class="fas fa-users"></i> User Accounts</h2>
+      <div class="header-actions">
+        <button class="btn-refresh" id="refreshUsers"><i class="fas fa-sync-alt"></i> Refresh</button>
+      </div>
+    </div>
+    
+    <div class="stats-row">
+      <div class="stat-box">
+        <i class="fas fa-user"></i>
+        <span id="totalUsers">0</span>
+        <p>Total Users</p>
+      </div>
+    </div>
+    
+    <div class="messages-table-container">
+      <table class="messages-table">
+        <thead>
+          <tr>
+            <th>Date Joined</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="usersList">
+          <tr>
+            <td colspan="4" class="empty-state">No user accounts yet.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ================= STORAGE KEYS =================
+  const STORAGE_KEYS = {
+    MESSAGES: 'strawffy_contact_messages',
+    RENTALS: 'strawffy_rentals',
+    USERS: 'strawffy_users'
+  };
+
+  // ================= INITIALIZE DATA =================
+  function initData() {
+    if (!localStorage.getItem(STORAGE_KEYS.MESSAGES)) {
+      localStorage.setItem(STORAGE_KEYS.MESSAGES, JSON.stringify([]));
+    }
+    if (!localStorage.getItem(STORAGE_KEYS.RENTALS)) {
+      localStorage.setItem(STORAGE_KEYS.RENTALS, JSON.stringify([]));
+    }
+    if (!localStorage.getItem(STORAGE_KEYS.USERS)) {
+      localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify([
+        { id: 1, name: "Admin User", email: "admin@strawffy.com", dateJoined: "2026-01-15", status: "active" }
+      ]));
+    }
+  }
+
+  // ================= MESSAGES FUNCTIONS =================
+  function getMessages() {
+    return JSON.parse(localStorage.getItem(STORAGE_KEYS.MESSAGES) || '[]');
+  }
+
+  function saveMessages(messages) {
+    localStorage.setItem(STORAGE_KEYS.MESSAGES, JSON.stringify(messages));
+  }
+
+  function addMessage(message) {
+    const messages = getMessages();
+    messages.unshift({
+      id: Date.now(),
+      ...message,
+      date: new Date().toISOString(),
+      status: 'unread'
+    });
+    saveMessages(messages);
+    renderMessages();
+  }
+
+  function markAsRead(id) {
+    const messages = getMessages();
+    const message = messages.find(m => m.id == id);
+    if (message) {
+      message.status = 'read';
+      saveMessages(messages);
+      renderMessages();
+    }
+  }
+
+  function deleteMessage(id) {
+    let messages = getMessages();
+    messages = messages.filter(m => m.id != id);
+    saveMessages(messages);
+    renderMessages();
+  }
+
+  function deleteSelectedMessages(ids) {
+    let messages = getMessages();
+    messages = messages.filter(m => !ids.includes(m.id));
+    saveMessages(messages);
+    renderMessages();
+  }
+
+  function clearAllMessages() {
+    if (confirm('⚠️ Are you sure you want to delete ALL messages? This cannot be undone!')) {
+      saveMessages([]);
+      renderMessages();
+    }
+  }
+
+  // ================= RENDER MESSAGES =================
+  let currentFilter = { search: '', subject: 'all', status: 'all' };
+
+  function renderMessages() {
+    let messages = getMessages();
+    const searchTerm = currentFilter.search.toLowerCase();
+    const subjectFilter = currentFilter.subject;
+    const statusFilter = currentFilter.status;
+    
+    messages = messages.filter(msg => {
+      const matchesSearch = searchTerm === '' || 
+        msg.name.toLowerCase().includes(searchTerm) ||
+        msg.email.toLowerCase().includes(searchTerm) ||
+        msg.message.toLowerCase().includes(searchTerm);
+      const matchesSubject = subjectFilter === 'all' || msg.subject === subjectFilter;
+      const matchesStatus = statusFilter === 'all' || msg.status === statusFilter;
+      return matchesSearch && matchesSubject && matchesStatus;
+    });
+    
+    const tbody = document.getElementById('messagesList');
+    const totalMessages = getMessages().length;
+    const unreadMessages = getMessages().filter(m => m.status === 'unread').length;
+    const readMessages = totalMessages - unreadMessages;
+    
+    document.getElementById('totalMessages').textContent = totalMessages;
+    document.getElementById('unreadMessages').textContent = unreadMessages;
+    document.getElementById('readMessages').textContent = readMessages;
+    
+    if (messages.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="8" class="empty-state">No messages found.</td></tr>';
+      return;
+    }
+    
+    tbody.innerHTML = messages.map(msg => `
+      <tr class="${msg.status === 'unread' ? 'unread-row' : ''}">
+        <td><input type="checkbox" class="message-checkbox" data-id="${msg.id}"></td>
+        <td>${new Date(msg.date).toLocaleString()}</td>
+        <td>${escapeHtml(msg.name)}</td>
+        <td>${escapeHtml(msg.email)}</td>
+        <td><span class="subject-badge ${msg.subject}">${getSubjectLabel(msg.subject)}</span></td>
+        <td class="message-preview">${escapeHtml(msg.message.substring(0, 60))}${msg.message.length > 60 ? '...' : ''}</td>
+        <td>
+          <span class="status-badge ${msg.status}" onclick="markAsRead(${msg.id})">
+            ${msg.status === 'unread' ? '📩 Unread' : '✓ Read'}
+          </span>
+        </td>
+        <td class="actions">
+          <button class="action-btn view-btn" onclick="viewMessage(${msg.id})"><i class="fas fa-eye"></i></button>
+          <button class="action-btn delete-btn" onclick="deleteMessage(${msg.id})"><i class="fas fa-trash"></i></button>
+        </td>
+      </tr>
+    `).join('');
+    
+    document.getElementById('selectAll').checked = false;
+  }
+  
+  function viewMessage(id) {
+    const messages = getMessages();
+    const message = messages.find(m => m.id == id);
+    if (message) {
+      if (message.status === 'unread') {
+        markAsRead(id);
+      }
+      alert(`📧 Message from: ${message.name}\n📧 Email: ${message.email}\n📋 Subject: ${getSubjectLabel(message.subject)}\n\n💬 Message:\n${message.message}`);
+    }
+  }
+  
+  function getSubjectLabel(subject) {
+    const labels = {
+      rental: 'Rental Inquiry',
+      collab: 'Collaboration',
+      feedback: 'Feedback',
+      complaint: 'Report Issue',
+      other: 'Other'
+    };
+    return labels[subject] || subject;
+  }
+  
+  function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+  }
+  
+  // ================= RENTALS FUNCTIONS =================
+  function getRentals() {
+    return JSON.parse(localStorage.getItem(STORAGE_KEYS.RENTALS) || '[]');
+  }
+  
+  function renderRentals() {
+    const rentals = getRentals();
+    const tbody = document.getElementById('rentalsList');
+    
+    document.getElementById('totalRentals').textContent = rentals.length;
+    document.getElementById('activeRentals').textContent = rentals.filter(r => r.status === 'active').length;
+    document.getElementById('completedRentals').textContent = rentals.filter(r => r.status === 'completed').length;
+    
+    if (rentals.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="8" class="empty-state">No rental bookings yet.</td></tr>';
+      return;
+    }
+    
+    tbody.innerHTML = rentals.map(rental => `
+      <tr>
+        <td>${new Date(rental.bookingDate).toLocaleString()}</td>
+        <td>${escapeHtml(rental.customerName)}</td>
+        <td>${escapeHtml(rental.costumeName)}</td>
+        <td>${rental.startDate}</td>
+        <td>${rental.endDate}</td>
+        <td>₱${rental.total}</td>
+        <td><span class="status-badge ${rental.status}">${rental.status}</span></td>
+        <td class="actions">
+          <button class="action-btn view-btn" onclick="viewRental(${rental.id})"><i class="fas fa-eye"></i></button>
+        </td>
+      </tr>
+    `).join('');
+  }
+  
+  // ================= USERS FUNCTIONS =================
+  function getUsers() {
+    return JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS) || '[]');
+  }
+  
+  function renderUsers() {
+    const users = getUsers();
+    const tbody = document.getElementById('usersList');
+    
+    document.getElementById('totalUsers').textContent = users.length;
+    
+    if (users.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="4" class="empty-state">No user accounts yet.</td></tr>';
+      return;
+    }
+    
+    tbody.innerHTML = users.map(user => `
+      <tr>
+        <td>${user.dateJoined}</td>
+        <td>${escapeHtml(user.name)}</td>
+        <td>${escapeHtml(user.email)}</td>
+        <td><span class="status-badge active">${user.status}</span></td>
+      </tr>
+    `).join('');
+  }
+  
+  // ================= EXPORT FUNCTIONS =================
+  function exportToCSV(data, filename) {
+    if (data.length === 0) {
+      alert('No data to export!');
+      return;
+    }
+    
+    const headers = Object.keys(data[0]);
+    const csvRows = [headers.join(',')];
+    
+    for (const row of data) {
+      const values = headers.map(header => {
+        const value = row[header] || '';
+        return `"${String(value).replace(/"/g, '""')}"`;
+      });
+      csvRows.push(values.join(','));
+    }
+    
+    const blob = new Blob([csvRows.join('\n')], { type: 'text/csv' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+  
+  // ================= SECTION SWITCHING =================
+  function switchSection(section) {
+    document.querySelectorAll('.admin-section').forEach(el => el.classList.remove('active'));
+    document.getElementById(`${section}Section`).classList.add('active');
+    
+    document.querySelectorAll('.admin-navbar nav a').forEach(link => link.classList.remove('active'));
+    event.target.classList.add('active');
+    
+    if (section === 'messages') renderMessages();
+    if (section === 'rentals') renderRentals();
+    if (section === 'users') renderUsers();
+  }
+  
+  // ================= EVENT LISTENERS =================
+  document.getElementById('selectAll')?.addEventListener('change', (e) => {
+    document.querySelectorAll('.message-checkbox').forEach(cb => cb.checked = e.target.checked);
+  });
+  
+  document.getElementById('searchMessages')?.addEventListener('input', (e) => {
+    currentFilter.search = e.target.value;
+    renderMessages();
+  });
+  
+  document.getElementById('filterSubject')?.addEventListener('change', (e) => {
+    currentFilter.subject = e.target.value;
+    renderMessages();
+  });
+  
+  document.getElementById('filterStatus')?.addEventListener('change', (e) => {
+    currentFilter.status = e.target.value;
+    renderMessages();
+  });
+  
+  document.getElementById('refreshMessages')?.addEventListener('click', renderMessages);
+  document.getElementById('refreshRentals')?.addEventListener('click', renderRentals);
+  document.getElementById('refreshUsers')?.addEventListener('click', renderUsers);
+  
+  document.getElementById('exportMessages')?.addEventListener('click', () => {
+    const messages = getMessages();
+    exportToCSV(messages, `strawffy_messages_${new Date().toISOString().split('T')[0]}.csv`);
+  });
+  
+  document.getElementById('exportRentals')?.addEventListener('click', () => {
+    const rentals = getRentals();
+    exportToCSV(rentals, `strawffy_rentals_${new Date().toISOString().split('T')[0]}.csv`);
+  });
+  
+  document.getElementById('clearAllMessages')?.addEventListener('click', clearAllMessages);
+  
+  document.querySelectorAll('.admin-navbar nav a').forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const section = link.getAttribute('data-section');
+      if (section) {
+        document.querySelectorAll('.admin-navbar nav a').forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+        document.querySelectorAll('.admin-section').forEach(el => el.classList.remove('active'));
+        document.getElementById(`${section}Section`).classList.add('active');
+        if (section === 'messages') renderMessages();
+        if (section === 'rentals') renderRentals();
+        if (section === 'users') renderUsers();
+      }
+    });
+  });
+  
+  // ================= INIT =================
+  initData();
+  renderMessages();
+  renderRentals();
+  renderUsers();
+  
+  // Make functions global for onclick
+  window.markAsRead = markAsRead;
+  window.deleteMessage = deleteMessage;
+  window.viewMessage = viewMessage;
+  window.viewRental = (id) => alert('Rental details view coming soon!');
+</script>
+</body>
+</html>

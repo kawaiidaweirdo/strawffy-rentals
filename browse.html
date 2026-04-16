@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>Browse Costumes - Strawffy Rentals PH</title>
+  <link rel="stylesheet" href="style_browse.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+</head>
+<body>
+
+<!-- ================= NAVBAR (EXACT COPY FROM HOME PAGE) ================= -->
+<header class="navbar">
+  <div class="logo">
+    <i class="fas fa-strawberry"></i> 🍓 Strawffy Rentals
+  </div>
+  <nav>
+    <a href="home.html"><i class="fas fa-home"></i> Home</a>
+    <a href="browse.html#" class="active"><i class="fas fa-tshirt"></i> Browse</a> 
+    <a href="myrentals.html#"><i class="fas fa-calendar-alt"></i> My Rentals</a>
+    <a href="contact.html#"><i class="fas fa-envelope"></i> Contact</a>
+    <button class="btn-outline sign-in-btn" id="signInNavBtn"><i class="fas fa-user"></i> Sign In</button>
+  </nav>
+  <div class="mobile-menu-icon" id="mobileMenuIcon">
+    <i class="fas fa-bars"></i>
+  </div>
+</header>
+
+<!-- Mobile drawer -->
+<div class="mobile-drawer" id="mobileDrawer">
+  <div class="drawer-header">
+    <span class="drawer-logo">🍓 Strawffy</span>
+    <button class="close-drawer" id="closeDrawerBtn">&times;</button>
+  </div>
+  <a href="home.html" class="drawer-link"><i class="fas fa-home"></i> Home</a>
+  <a href="browse.html#" class="drawer-link active"><i class="fas fa-tshirt"></i> Browse</a> 
+  <a href="myrentals.html#" class="drawer-link"><i class="fas fa-calendar-alt"></i> My Rentals</a>
+  <a href="contact.html#" class="drawer-link"><i class="fas fa-envelope"></i> Contact</a>
+  <button class="btn-outline drawer-signin">Sign In</button>
+</div>
+<div class="overlay" id="overlay"></div>
+
+<!-- ================= FILTER BAR (matches home page card styling) ================= -->
+<section class="section">
+  <div class="filter-container">
+    <div class="filter-group">
+      <input type="text" id="searchInput" placeholder="🔍 Search costume name, character..." class="filter-input">
+    </div>
+    <div class="filter-group">
+      <select id="categorySelect" class="filter-select">
+        <option value="all">📁 All Categories</option>
+        <option value="anime">✨ Anime</option>
+        <option value="game">🎮 Game</option>
+        <option value="fantasy">🧙 Fantasy</option>
+        <option value="movie">🎬 Movie/TV</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <select id="sizeSelect" class="filter-select">
+        <option value="all">📏 All Sizes</option>
+        <option value="XS">XS</option>
+        <option value="S">S</option>
+        <option value="M">M</option>
+        <option value="L">L</option>
+        <option value="XL">XL</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <select id="sortSelect" class="filter-select">
+        <option value="default">⭐ Featured</option>
+        <option value="price-asc">💰 Price: Low to High</option>
+        <option value="price-desc">💰 Price: High to Low</option>
+        <option value="name">📝 Name A-Z</option>
+      </select>
+    </div>
+    <button class="btn-reset" id="resetFiltersBtn">Reset Filters</button>
+  </div>
+</section>
+
+<!-- ================= FEATURED COSTUMES SECTION (EXACT MATCH TO HOME PAGE) ================= -->
+<section class="section">
+  <div class="section-header">
+    <h2 class="section-title">✨ Browse Our Collection</h2>
+    <a href="#" class="view-all" id="viewAllLink">View All <i class="fas fa-arrow-right"></i></a>
+  </div>
+  <div class="grid" id="costumeGrid">
+    <!-- Costume cards will be injected here -->
+  </div>
+</section>
+
+<!-- ================= CALENDAR MODAL ================= -->
+<div id="calendarModal" class="modal">
+  <div class="modal-content calendar-content">
+    <span class="close-calendar">&times;</span>
+    <div class="modal-icon"><i class="fas fa-calendar-alt"></i></div>
+    <h3 id="calendarCostumeName">Costume Name</h3>
+    <p>Select your rental dates. <span style="color: var(--mint);">Green</span> = available, <span style="color: #e8859f;">Red</span> = booked.</p>
+    <div id="flatpickrContainer"></div>
+    <div class="selected-dates">
+      <p><i class="fas fa-calendar-check"></i> <strong>Selected dates:</strong> <span id="selectedDatesDisplay">None</span></p>
+      <button id="confirmRentalBtn" class="btn-primary">Confirm Rental</button>
+      <button id="closeCalendarBtn" class="btn-outline">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= SIGN IN MODAL ================= -->
+<div id="authModal" class="modal">
+  <div class="modal-content">
+    <span class="close-btn">&times;</span>
+    <div class="modal-icon"><i class="fas fa-strawberry"></i></div>
+    <h2>Welcome to Strawffy Rentals 🍓</h2>
+    <p>Sign in or create your account</p>
+    <form id="authForm">
+      <h3 id="formTitle">Sign In</h3>
+      <div id="nameField" style="display:none;">
+        <label>Full Name</label>
+        <input type="text" id="signupName" placeholder="Your name">
+      </div>
+      <label>Email</label>
+      <input type="email" id="authEmail" placeholder="you@example.com" required>
+      <label>Password</label>
+      <input type="password" id="authPassword" placeholder="••••••••" required>
+      <button type="submit" class="btn-primary" id="submitBtn">Sign In</button>
+      <p class="switch">
+        <span id="switchText">Don't have an account?</span>
+        <a href="#" id="toggleAuth">Sign up here</a>
+      </p>
+    </form>
+  </div>
+</div>
+
+<script>
+  // Costume database
+  const costumesData = [
+  { id: 1, name: "Riyo Reaper", category: "game", price: 850, size: ["S","M","L"], img: "images/Riyo_Reaper.jpg", fallback: "https://placehold.co/300x300/FFB7C5/FFFFFF?text=Riyo+Reaper", unavailableDates: ["2026-04-18","2026-04-20"] },
+  { id: 2, name: "Maomao", category: "anime", price: 750, size: ["XS","S","M"], img: "images/Maomao.jpg", fallback: "https://placehold.co/300x300/A3D8C9/FFFFFF?text=Maomao", unavailableDates: ["2026-04-22"] },
+  { id: 3, name: "Yor Briar", category: "anime", price: 990, size: ["M","L","XL"], img: "images/Yor.jpg", fallback: "https://placehold.co/300x300/F9C7C2/FFFFFF?text=Yor+Briar", unavailableDates: ["2026-04-19","2026-04-21"] },
+  { id: 4, name: "Frieren", category: "fantasy", price: 920, size: ["S","M","L"], img: "images/Frieren.jpg", fallback: "https://placehold.co/300x300/D8BFD8/FFFFFF?text=Frieren", unavailableDates: ["2026-04-17"] },
+  { id: 5, name: "Nami (Whole Cake Island)", category: "anime", price: 950, size: ["S","M","L"], img: "images/Nami.jpg", fallback: "https://placehold.co/300x300/FFD700/FFFFFF?text=Nami", unavailableDates: [] },
+  { id: 6, name: "Mai Sakurajima (Uniform)", category: "anime", price: 880, size: ["XS","S","M"], img: "images/Mai_Uniform.jpg", fallback: "https://placehold.co/300x300/F4A3B5/FFFFFF?text=Mai+Uniform", unavailableDates: [] },
+  { id: 7, name: "Mai Sakurajima (Bunny Ver)", category: "anime", price: 1200, size: ["S","M","L"], img: "images/Mai_Bunny.jpg", fallback: "https://placehold.co/300x300/FF69B4/FFFFFF?text=Mai+Bunny", unavailableDates: [] },
+  { id: 8, name: "Waguri", category: "anime", price: 800, size: ["S","M"], img: "images/Waguri.jpg", fallback: "https://placehold.co/300x300/9ED9C5/FFFFFF?text=Waguri", unavailableDates: [] },
+  { id: 9, name: "Miku", category: "anime", price: 850, size: ["XS","S","M","L"], img: "images/Miku.jpg", fallback: "https://placehold.co/300x300/87CEEB/FFFFFF?text=Miku", unavailableDates: [] },
+  { id: 10, name: "Columbina", category: "game", price: 1100, size: ["S","M","L"], img: "images/Columbina.webp", fallback: "https://placehold.co/300x300/DDA0DD/FFFFFF?text=Columbina", unavailableDates: [] },
+  { id: 11, name: "Tanjiro", category: "anime", price: 820, size: ["M","L","XL"], img: "images/Tanjiro.jpg", fallback: "https://placehold.co/300x300/FF6B6B/FFFFFF?text=Tanjiro", unavailableDates: [] },
+  { id: 12, name: "Gojo", category: "anime", price: 950, size: ["M","L","XL"], img: "images/Gojo.jpg", fallback: "https://placehold.co/300x300/FFFFFF/000000?text=Gojo", unavailableDates: [] },
+  { id: 13, name: "Himmel", category: "fantasy", price: 900, size: ["S","M","L"], img: "images/Himmel.jpg", fallback: "https://placehold.co/300x300/FFD700/FFFFFF?text=Himmel", unavailableDates: [] },
+  { id: 14, name: "Sylus", category: "game", price: 1050, size: ["L","XL"], img: "images/Sylus.webp", fallback: "https://placehold.co/300x300/2F4F4F/FFFFFF?text=Sylus", unavailableDates: [] }
+];
+
+  let currentCostumes = [...costumesData];
+  let activeCalendarCostume = null;
+  let flatpickrInstance = null;
+  let selectedDateRange = [];
+
+  const gridContainer = document.getElementById('costumeGrid');
+  const searchInput = document.getElementById('searchInput');
+  const categorySelect = document.getElementById('categorySelect');
+  const sizeSelect = document.getElementById('sizeSelect');
+  const sortSelect = document.getElementById('sortSelect');
+  const resetBtn = document.getElementById('resetFiltersBtn');
+
+  function renderGrid() {
+    let filtered = [...costumesData];
+
+    const searchTerm = searchInput.value.toLowerCase().trim();
+    if (searchTerm) {
+      filtered = filtered.filter(c => c.name.toLowerCase().includes(searchTerm));
+    }
+
+    const category = categorySelect.value;
+    if (category !== 'all') {
+      filtered = filtered.filter(c => c.category === category);
+    }
+
+    const selectedSize = sizeSelect.value;
+    if (selectedSize !== 'all') {
+      filtered = filtered.filter(c => c.size.includes(selectedSize));
+    }
+
+    const sortBy = sortSelect.value;
+    if (sortBy === 'price-asc') filtered.sort((a,b) => a.price - b.price);
+    else if (sortBy === 'price-desc') filtered.sort((a,b) => b.price - a.price);
+    else if (sortBy === 'name') filtered.sort((a,b) => a.name.localeCompare(b.name));
+
+    gridContainer.innerHTML = '';
+    
+    if (filtered.length === 0) {
+      gridContainer.innerHTML = '<div style="text-align: center; padding: 60px; color: var(--gray);">😢 No costumes match your filters. Try resetting!</div>';
+      return;
+    }
+
+    filtered.forEach(costume => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `
+        <div class="tag available"><i class="fas fa-check-circle"></i> Available</div>
+        <img src="${costume.img}" alt="${costume.name}" onerror="this.src='${costume.fallback}'">
+        <h3>${costume.name}</h3>
+        <p class="price">₱${costume.price} <span>/ day</span></p>
+        <div class="card-actions">
+          <button class="quick-view check-availability" data-costume='${JSON.stringify(costume)}'>📅 Check Availability</button>
+          <button class="fav-btn"><i class="far fa-heart"></i></button>
+        </div>
+      `;
+      gridContainer.appendChild(card);
+
+      const availBtn = card.querySelector('.check-availability');
+      availBtn.addEventListener('click', () => {
+        openCalendarForCostume(costume);
+      });
+
+      const favBtn = card.querySelector('.fav-btn');
+      favBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const icon = favBtn.querySelector('i');
+        if (icon.classList.contains('far')) {
+          icon.classList.remove('far');
+          icon.classList.add('fas');
+          favBtn.style.color = '#F4A3B5';
+        } else {
+          icon.classList.remove('fas');
+          icon.classList.add('far');
+          favBtn.style.color = '';
+        }
+      });
+    });
+  }
+
+  // Calendar functions
+  function openCalendarForCostume(costume) {
+    activeCalendarCostume = costume;
+    document.getElementById('calendarCostumeName').innerText = costume.name;
+    
+    const container = document.getElementById('flatpickrContainer');
+    container.innerHTML = '<input type="text" id="dateRangePicker" placeholder="Select date range" style="width:100%; padding:10px; border-radius:30px; border:1.5px solid #ffc0cb;">';
+    const pickerInput = document.getElementById('dateRangePicker');
+    
+    if (flatpickrInstance) flatpickrInstance.destroy();
+    
+    flatpickrInstance = flatpickr(pickerInput, {
+      mode: "range",
+      dateFormat: "Y-m-d",
+      minDate: "today",
+      disable: costume.unavailableDates || [],
+      onChange: function(selectedDates) {
+        if (selectedDates.length === 2) {
+          const start = selectedDates[0];
+          const end = selectedDates[1];
+          const rangeDates = [];
+          let currentDate = new Date(start);
+          while (currentDate <= end) {
+            rangeDates.push(new Date(currentDate).toISOString().split('T')[0]);
+            currentDate.setDate(currentDate.getDate() + 1);
+          }
+          selectedDateRange = rangeDates;
+          document.getElementById('selectedDatesDisplay').innerText = selectedDateRange.join(' → ');
+        } else if (selectedDates.length === 1) {
+          selectedDateRange = [selectedDates[0].toISOString().split('T')[0]];
+          document.getElementById('selectedDatesDisplay').innerText = selectedDateRange[0];
+        } else {
+          selectedDateRange = [];
+          document.getElementById('selectedDatesDisplay').innerText = 'None';
+        }
+      }
+    });
+    
+    selectedDateRange = [];
+    document.getElementById('selectedDatesDisplay').innerText = 'None';
+    document.getElementById('calendarModal').style.display = 'flex';
+  }
+
+  function closeCalendarModal() {
+    document.getElementById('calendarModal').style.display = 'none';
+    if (flatpickrInstance) flatpickrInstance.destroy();
+    flatpickrInstance = null;
+  }
+
+  // Event listeners
+  searchInput.addEventListener('input', renderGrid);
+  categorySelect.addEventListener('change', renderGrid);
+  sizeSelect.addEventListener('change', renderGrid);
+  sortSelect.addEventListener('change', renderGrid);
+  resetBtn.addEventListener('click', () => {
+    searchInput.value = '';
+    categorySelect.value = 'all';
+    sizeSelect.value = 'all';
+    sortSelect.value = 'default';
+    renderGrid();
+  });
+
+  document.getElementById('confirmRentalBtn')?.addEventListener('click', () => {
+    if (!activeCalendarCostume) return;
+    if (selectedDateRange.length === 0) {
+      alert('Please select at least one date or a date range for rental.');
+      return;
+    }
+    alert(`🍓 Great choice! You've requested to rent "${activeCalendarCostume.name}" for ${selectedDateRange.length} day(s): ${selectedDateRange.join(', ')}.\nProceed to checkout (demo).`);
+    closeCalendarModal();
+    openAuthModal();
+  });
+
+  document.getElementById('closeCalendarBtn')?.addEventListener('click', closeCalendarModal);
+  document.querySelector('.close-calendar')?.addEventListener('click', closeCalendarModal);
+  document.getElementById('calendarModal')?.addEventListener('click', (e) => {
+    if (e.target === document.getElementById('calendarModal')) closeCalendarModal();
+  });
+
+  // Modal handling
+  const authModal = document.getElementById('authModal');
+  const signInBtns = document.querySelectorAll('.sign-in-btn, .drawer-signin');
+  const closeAuthBtn = document.querySelector('.close-btn');
+  
+  function openAuthModal() { authModal.style.display = 'flex'; document.body.style.overflow = 'hidden'; }
+  function closeAuthModal() { authModal.style.display = 'none'; document.body.style.overflow = ''; }
+  
+  signInBtns.forEach(btn => btn.addEventListener('click', (e) => { e.preventDefault(); openAuthModal(); }));
+  if (closeAuthBtn) closeAuthBtn.addEventListener('click', closeAuthModal);
+  authModal?.addEventListener('click', (e) => { if (e.target === authModal) closeAuthModal(); });
+
+  // Toggle signup/in
+  const toggleAuth = document.getElementById('toggleAuth');
+  const formTitle = document.getElementById('formTitle');
+  const submitBtnModal = document.getElementById('submitBtn');
+  const switchTextSpan = document.getElementById('switchText');
+  const nameFieldDiv = document.getElementById('nameField');
+  let isSignUp = false;
+  
+  if (toggleAuth) {
+    toggleAuth.addEventListener('click', (e) => {
+      e.preventDefault();
+      isSignUp = !isSignUp;
+      if (isSignUp) {
+        formTitle.textContent = "Sign Up";
+        submitBtnModal.textContent = "Create Account";
+        switchTextSpan.textContent = "Already have an account?";
+        toggleAuth.textContent = "Log in here";
+        nameFieldDiv.style.display = "block";
+      } else {
+        formTitle.textContent = "Sign In";
+        submitBtnModal.textContent = "Sign In";
+        switchTextSpan.textContent = "Don't have an account?";
+        toggleAuth.textContent = "Sign up here";
+        nameFieldDiv.style.display = "none";
+      }
+    });
+  }
+
+  const authForm = document.getElementById('authForm');
+  if (authForm) {
+    authForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('authEmail')?.value;
+      if (isSignUp) {
+        const name = document.getElementById('signupName')?.value;
+        if (!name) alert('Please enter your name');
+        else alert(`✨ Welcome ${name}! Account created (demo). You can now explore rentals.`);
+      } else {
+        if (email) alert(`🍓 Welcome back! (Demo sign in as ${email})`);
+        else alert('Please fill email & password');
+      }
+      closeAuthModal();
+    });
+  }
+
+  // Mobile drawer
+  const mobileIcon = document.getElementById('mobileMenuIcon');
+  const drawer = document.getElementById('mobileDrawer');
+  const overlay = document.getElementById('overlay');
+  const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+  const drawerSignin = document.querySelector('.drawer-signin');
+  
+  function openDrawer() { drawer.classList.add('open'); overlay.classList.add('active'); document.body.style.overflow = 'hidden'; }
+  function closeDrawer() { drawer.classList.remove('open'); overlay.classList.remove('active'); document.body.style.overflow = ''; }
+  
+  if (mobileIcon) mobileIcon.addEventListener('click', openDrawer);
+  if (closeDrawerBtn) closeDrawerBtn.addEventListener('click', closeDrawer);
+  if (overlay) overlay.addEventListener('click', closeDrawer);
+  if (drawerSignin) drawerSignin.addEventListener('click', () => { closeDrawer(); openAuthModal(); });
+
+  document.getElementById('viewAllLink')?.addEventListener('click', (e) => { e.preventDefault(); alert('All costumes are already shown! ✨'); });
+  
+  // Initial render
+  renderGrid();
+</script>
+</body>
+</html>

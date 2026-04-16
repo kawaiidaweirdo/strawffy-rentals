@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Strawffy Rentals – Premium Cosplay Rentals PH</title>
+  <link rel="stylesheet" href="style_home.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<header class="navbar">
+  <div class="logo">
+    <i class="fas fa-strawberry"></i> 🍓 Strawffy Rentals
+  </div>
+  <nav>
+    <a href="home.html#" class="active"><i class="fas fa-home"></i> Home</a>
+    <a href="browse.html#"><i class="fas fa-tshirt"></i> Browse</a>
+    <a href="myrentals.html#"><i class="fas fa-calendar-alt"></i> My Rentals</a>
+    <a href="contact.html#"><i class="fas fa-envelope"></i> Contact</a>
+    <button class="btn-outline sign-in-btn" id="signInNavBtn"><i class="fas fa-user"></i> Sign In</button>
+  </nav>
+  <div class="mobile-menu-icon" id="mobileMenuIcon">
+    <i class="fas fa-bars"></i>
+  </div>
+</header>
+
+<!-- Mobile drawer -->
+<div class="mobile-drawer" id="mobileDrawer">
+  <div class="drawer-header">
+    <span class="drawer-logo">🍓 Strawffy</span>
+    <button class="close-drawer" id="closeDrawerBtn">&times;</button>
+  </div>
+  <a href="home.html#" class="drawer-link active"><i class="fas fa-home"></i> Home</a>
+  <a href="browse.html#" class="drawer-link"><i class="fas fa-tshirt"></i> Browse</a>
+  <a href="myrentals.html#" class="drawer-link"><i class="fas fa-calendar-alt"></i> My Rentals</a>
+  <a href="contact.html#" class="drawer-link"><i class="fas fa-envelope"></i> Contact</a>
+  <button class="btn-outline drawer-signin">Sign In</button>
+</div>
+<div class="overlay" id="overlay"></div>
+
+<!-- ================= MAIN HERO CAROUSEL ================= -->
+<section class="hero-carousel">
+  <button class="carousel-btn prev" aria-label="Previous slide"><i class="fas fa-chevron-left"></i></button>
+  <div class="carousel-container">
+    <div class="carousel-slide active">
+      <img src="images/Frieren.jpg" alt="Cosplay Festival" onerror="this.src='https://placehold.co/1200x500/FFD1DC/FFFFFF?text=Strawffy+Festival'">
+      <div class="slide-content">
+        <h2>🎉 Upcoming Cosplay Festival 2026!</h2>
+        <p>Join us at SMX Convention on April 21–23! Don't miss exclusive Strawffy discounts.</p>
+        <span class="slide-badge">Limited slots</span>
+      </div>
+    </div>
+    <div class="carousel-slide">
+      <img src="images/Riyo_Reaper.jpg" alt="Photo Contest" onerror="this.src='https://placehold.co/1200x500/B0E0E6/FFFFFF?text=Photo+Contest'">
+      <div class="slide-content">
+        <h2>📸 Cosplay Photo Contest</h2>
+        <p>Win free rentals by joining our photo contest this summer!</p>
+        <span class="slide-badge">Win prizes!</span>
+      </div>
+    </div>
+    <div class="carousel-slide">
+      <img src="images/Maomao.jpg" alt="New Arrivals" onerror="this.src='https://placehold.co/1200x500/FADADD/FFFFFF?text=New+Costumes'">
+      <div class="slide-content">
+        <h2>🧵 New Costumes Available!</h2>
+        <p>Fresh costumes inspired by your favorite anime heroes are now in stock.</p>
+        <span class="slide-badge">Just added</span>
+      </div>
+    </div>
+  </div>
+  <button class="carousel-btn next" aria-label="Next slide"><i class="fas fa-chevron-right"></i></button>
+  <div class="carousel-dots">
+    <span class="dot active-dot"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+  </div>
+</section>
+
+<!-- ================= FEATURED COSTUMES (No price, no favorite button) ================= -->
+<section class="section">
+  <div class="section-header">
+    <h2 class="section-title">✨ Featured Costumes</h2>
+    <a href="browse.html#" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <div class="tag available"><i class="fas fa-check-circle"></i> Available</div>
+      <img src="images/Riyo_Reaper.jpg" alt="Riyo Reaper" onerror="this.src='https://placehold.co/300x300/FFB7C5/FFFFFF?text=Riyo'">
+      <h3>Riyo Reaper</h3>
+      <button class="quick-view" data-costume="Riyo Reaper">Quick View</button>
+    </div>
+    <div class="card">
+      <div class="tag available">Available</div>
+      <img src="images/Maomao.jpg" alt="Maomao" onerror="this.src='https://placehold.co/300x300/A3D8C9/FFFFFF?text=Maomao'">
+      <h3>Maomao</h3>
+      <button class="quick-view" data-costume="Maomao">Quick View</button>
+    </div>
+    <div class="card">
+      <div class="tag available">Available</div>
+      <img src="images/Yor.jpg" alt="Yor Briar" onerror="this.src='https://placehold.co/300x300/F9C7C2/FFFFFF?text=Yor'">
+      <h3>Yor Briar</h3>
+      <button class="quick-view" data-costume="Yor Briar">Quick View</button>
+    </div>
+    <div class="card">
+      <div class="tag available">Available</div>
+      <img src="images/Frieren.jpg" alt="Frieren" onerror="this.src='https://placehold.co/300x300/D8BFD8/FFFFFF?text=Frieren'">
+      <h3>Frieren</h3>
+      <button class="quick-view" data-costume="Frieren">Quick View</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WHY US ================= -->
+<section class="why">
+  <h2 class="section-title">🍓 Why Choose Strawffy Rentals?</h2>
+  <div class="why-grid">
+    <div class="why-card">
+      <i class="fas fa-star why-icon"></i>
+      <h4>High Quality Costumes</h4>
+      <p>Clean, well-maintained cosplay outfits that shine at every event.</p>
+    </div>
+    <div class="why-card">
+      <i class="fas fa-tag why-icon"></i>
+      <h4>Affordable Rentals</h4>
+      <p>Budget friendly prices for conventions, photoshoots & meetups.</p>
+    </div>
+    <div class="why-card">
+      <i class="fas fa-camera why-icon"></i>
+      <h4>Perfect for Events</h4>
+      <p>Great for photoshoots, cosplay competitions, and themed parties.</p>
+    </div>
+    <div class="why-card">
+      <i class="fas fa-shipping-fast why-icon"></i>
+      <h4>Free Pickup Options</h4>
+      <p>Convenient pickup locations within Metro Manila.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="footer-container">
+    <div class="footer-col">
+      <h4>Strawffy Rentals 🍓</h4>
+      <p>Your go-to cosplay rental in the Philippines. Quality, passion & creativity.</p>
+      <div class="social-icons">
+        <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook"></i></a>
+        <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="contact.html#">Contact Us</a>
+      <a href="#">Rental Policy</a>
+      <a href="#">FAQ</a>
+      <a href="#">Size Guide</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p><i class="fas fa-map-marker-alt"></i> Quezon City, PH</p>
+      <p><i class="fas fa-envelope"></i> hello@strawffy.com</p>
+    </div>
+  </div>
+  <div class="copyright">© 2026 Strawffy Rentals PH — Cosplay Rental PH | All rights reserved.</div>
+</footer>
+
+<!-- ================= SIGN IN MODAL ================= -->
+<div id="authModal" class="modal">
+  <div class="modal-content">
+    <span class="close-btn">&times;</span>
+    <div class="modal-icon"><i class="fas fa-strawberry"></i></div>
+    <h2>Welcome to Strawffy Rentals 🍓</h2>
+    <p>Sign in or create your account</p>
+    <form id="authForm">
+      <h3 id="formTitle">Sign In</h3>
+      <div id="nameField" style="display:none;">
+        <label>Full Name</label>
+        <input type="text" id="signupName" placeholder="Your name">
+      </div>
+      <label>Email</label>
+      <input type="email" id="authEmail" placeholder="you@example.com" required>
+      <label>Password</label>
+      <input type="password" id="authPassword" placeholder="••••••••" required>
+      <button type="submit" class="btn-primary" id="submitBtn">Sign In</button>
+      <p class="switch">
+        <span id="switchText">Don't have an account?</span>
+        <a href="#" id="toggleAuth">Sign up here</a>
+      </p>
+    </form>
+  </div>
+</div>
+
+<!-- ================= QUICK VIEW MODAL ================= -->
+<div id="quickViewModal" class="modal quickview-modal">
+  <div class="modal-content quickview-content">
+    <span class="close-qv">&times;</span>
+    <h3 id="qvTitle">Costume Details</h3>
+    <p id="qvDesc">Premium quality costume, includes accessories. Perfect for cons.</p>
+    <p><strong>Price:</strong> <span id="qvPrice">₱0</span>/day</p>
+    <button class="btn-primary rent-now">Rent Now</button>
+  </div>
+</div>
+
+<script>
+  // Carousel
+  const slides = document.querySelectorAll('.carousel-slide');
+  const prevBtn = document.querySelector('.carousel-btn.prev');
+  const nextBtn = document.querySelector('.carousel-btn.next');
+  const dotsContainer = document.querySelector('.carousel-dots');
+  let currentIndex = 0;
+  let autoInterval;
+
+  function updateCarousel(index) {
+    slides.forEach((slide, i) => {
+      slide.classList.toggle('active', i === index);
+    });
+    if (dotsContainer) {
+      const dots = dotsContainer.querySelectorAll('.dot');
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('active-dot', i === index);
+      });
+    }
+  }
+
+  function nextSlide() {
+    currentIndex = (currentIndex + 1) % slides.length;
+    updateCarousel(currentIndex);
+  }
+
+  function prevSlide() {
+    currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+    updateCarousel(currentIndex);
+  }
+
+  if (prevBtn && nextBtn) {
+    prevBtn.addEventListener('click', () => { resetAutoSlide(); prevSlide(); startAutoSlide(); });
+    nextBtn.addEventListener('click', () => { resetAutoSlide(); nextSlide(); startAutoSlide(); });
+  }
+
+  function startAutoSlide() { autoInterval = setInterval(nextSlide, 5000); }
+  function resetAutoSlide() { if (autoInterval) clearInterval(autoInterval); }
+  startAutoSlide();
+
+  if (dotsContainer) {
+    const dots = dotsContainer.querySelectorAll('.dot');
+    dots.forEach((dot, idx) => {
+      dot.addEventListener('click', () => {
+        resetAutoSlide();
+        currentIndex = idx;
+        updateCarousel(currentIndex);
+        startAutoSlide();
+      });
+    });
+  }
+
+  // Mobile drawer
+  const mobileIcon = document.getElementById('mobileMenuIcon');
+  const drawer = document.getElementById('mobileDrawer');
+  const overlay = document.getElementById('overlay');
+  const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+  const drawerSignin = document.querySelector('.drawer-signin');
+
+  function openDrawer() { drawer.classList.add('open'); overlay.classList.add('active'); document.body.style.overflow = 'hidden'; }
+  function closeDrawer() { drawer.classList.remove('open'); overlay.classList.remove('active'); document.body.style.overflow = ''; }
+  if (mobileIcon) mobileIcon.addEventListener('click', openDrawer);
+  if (closeDrawerBtn) closeDrawerBtn.addEventListener('click', closeDrawer);
+  if (overlay) overlay.addEventListener('click', closeDrawer);
+  if (drawerSignin) drawerSignin.addEventListener('click', () => { closeDrawer(); document.querySelector('.sign-in-btn').click(); });
+
+  // Modal handling
+  const modal = document.getElementById('authModal');
+  const signInBtns = document.querySelectorAll('.sign-in-btn, .drawer-signin');
+  const closeBtn = document.querySelector('.close-btn');
+
+  function openModal() { modal.style.display = 'flex'; document.body.style.overflow = 'hidden'; }
+  function closeModal() { modal.style.display = 'none'; document.body.style.overflow = ''; }
+
+  signInBtns.forEach(btn => btn.addEventListener('click', (e) => { e.preventDefault(); openModal(); }));
+  if (closeBtn) closeBtn.addEventListener('click', (e) => { e.stopPropagation(); closeModal(); });
+  modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+  // Toggle Sign up/in
+  const toggleAuth = document.getElementById('toggleAuth');
+  const formTitle = document.getElementById('formTitle');
+  const submitBtnModal = document.getElementById('submitBtn');
+  const switchTextSpan = document.getElementById('switchText');
+  const nameFieldDiv = document.getElementById('nameField');
+  let isSignUp = false;
+
+  if (toggleAuth) {
+    toggleAuth.addEventListener('click', (e) => {
+      e.preventDefault();
+      isSignUp = !isSignUp;
+      if (isSignUp) {
+        formTitle.textContent = "Sign Up";
+        submitBtnModal.textContent = "Create Account";
+        switchTextSpan.textContent = "Already have an account?";
+        toggleAuth.textContent = "Log in here";
+        nameFieldDiv.style.display = "block";
+      } else {
+        formTitle.textContent = "Sign In";
+        submitBtnModal.textContent = "Sign In";
+        switchTextSpan.textContent = "Don't have an account?";
+        toggleAuth.textContent = "Sign up here";
+        nameFieldDiv.style.display = "none";
+      }
+    });
+  }
+
+  const authForm = document.getElementById('authForm');
+  if (authForm) {
+    authForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('authEmail')?.value;
+      if (isSignUp) {
+        const name = document.getElementById('signupName')?.value;
+        if (!name) alert('Please enter your name');
+        else alert(`✨ Welcome ${name}! Account created (demo). You can now explore rentals.`);
+      } else {
+        if (email) alert(`🍓 Welcome back! (Demo sign in as ${email})`);
+        else alert('Please fill email & password');
+      }
+      closeModal();
+    });
+  }
+
+  // Quick View Modal
+  const quickViewModal = document.getElementById('quickViewModal');
+  const quickViewBtns = document.querySelectorAll('.quick-view');
+  const qvTitle = document.getElementById('qvTitle');
+  const qvPriceSpan = document.getElementById('qvPrice');
+  const closeQv = document.querySelector('.close-qv');
+  const priceMap = { 'Riyo Reaper': '₱850', 'Maomao': '₱750', 'Yor Briar': '₱990', 'Frieren': '₱920' };
+
+  quickViewBtns.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const costumeName = btn.getAttribute('data-costume');
+      qvTitle.innerText = costumeName;
+      qvPriceSpan.innerText = priceMap[costumeName] || '₱800';
+      quickViewModal.style.display = 'flex';
+    });
+  });
+  if (closeQv) closeQv.addEventListener('click', () => { quickViewModal.style.display = 'none'; });
+  quickViewModal?.addEventListener('click', (e) => { if (e.target === quickViewModal) quickViewModal.style.display = 'none'; });
+  document.querySelector('.rent-now')?.addEventListener('click', () => {
+    alert('Proceed to rental booking! (Demo)');
+    quickViewModal.style.display = 'none';
+    openModal();
+  });
+
+  // Fix missing images
+  document.querySelectorAll('img').forEach(img => {
+    img.addEventListener('error', function() {
+      if (!this.dataset.fallback) {
+        this.dataset.fallback = 'true';
+        this.src = 'https://placehold.co/400x400/FFD9E6/FFFFFF?text=Strawffy';
+      }
+    });
+  });
+
+  const viewAllLink = document.querySelector('.view-all');
+  if (viewAllLink) viewAllLink.addEventListener('click', (e) => { e.preventDefault(); });
+</script>
+</body>
+</html>
